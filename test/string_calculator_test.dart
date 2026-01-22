@@ -17,4 +17,9 @@ void main() {
     expect(calc.add('1,2'), 3);
   });
 
+  test('multiple numbers return sum', () {
+    expect(calc.add('1,2,3,4'), 10);
+  });
+
+
 }
