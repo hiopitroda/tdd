@@ -21,5 +21,8 @@ void main() {
     expect(calc.add('1,2,3,4'), 10);
   });
 
+  test('newline as delimiter', () {
+    expect(calc.add('1\n2,3'), 6);
+  });
 
 }
