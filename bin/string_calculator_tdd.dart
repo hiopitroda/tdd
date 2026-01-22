@@ -6,27 +6,8 @@ class StringCalculator {
   int add(String numbers) {
     if (numbers.isEmpty) return 0;
 
-    RegExp delimiter = RegExp(r'[,\n]');
-
-    if (numbers.startsWith('//')) {
-      final parts = numbers.split('\n');
-      final header = parts.first;
-      numbers = parts.sublist(1).join('\n');
-
-      // Get all delimiters inside [ ]
-      final matches = RegExp(r'\[(.*?)\]').allMatches(header);
-
-      if (matches.isNotEmpty) {
-        final delimiters = matches
-            .map((m) => RegExp.escape(m.group(1)!))
-            .join('|');
-
-        delimiter = RegExp(delimiters);
-      } else {
-        final customDelimiter = header.substring(2);
-        delimiter = RegExp(RegExp.escape(customDelimiter));
-      }
-    }
+    final delimiter = _parseDelimiter(numbers);
+    numbers = _removeDelimiterHeader(numbers);
 
     final nums = numbers
         .split(delimiter)
@@ -40,5 +21,31 @@ class StringCalculator {
     }
 
     return nums.isEmpty ? 0 : nums.reduce((a, b) => a + b);
+  }
+
+  RegExp _parseDelimiter(String numbers) {
+    if (!numbers.startsWith('//')) {
+      return RegExp(r'[,\n]');
+    }
+
+    final header = numbers.split('\n').first;
+
+    final matches = RegExp(r'\[(.*?)\]').allMatches(header);
+    if (matches.isNotEmpty) {
+      final delimiters = matches
+          .map((m) => RegExp.escape(m.group(1)!))
+          .join('|');
+      return RegExp(delimiters);
+    }
+
+    final customDelimiter = header.substring(2);
+    return RegExp(RegExp.escape(customDelimiter));
+  }
+
+  String _removeDelimiterHeader(String numbers) {
+    if (!numbers.startsWith('//')) return numbers;
+
+    final parts = numbers.split('\n');
+    return parts.sublist(1).join('\n');
   }
 }
