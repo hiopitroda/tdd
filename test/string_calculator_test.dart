@@ -13,4 +13,8 @@ void main() {
     expect(calc.add('5'), 5);
   });
 
+  test('two numbers return sum', () {
+    expect(calc.add('1,2'), 3);
+  });
+
 }
