@@ -5,6 +5,6 @@ void main(List<String> arguments) {
 class StringCalculator {
   int add(String numbers) {
     if (numbers.isEmpty) return 0;
-    return 0;
+    return int.parse(numbers);
   }
 }
