@@ -1,4 +1,3 @@
-
 import 'package:test/test.dart';
 
 import '../bin/string_calculator_tdd.dart';
@@ -8,5 +7,4 @@ void main() {
     final calc = StringCalculator();
     expect(calc.add(''), 0);
   });
-
 }
