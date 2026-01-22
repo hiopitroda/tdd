@@ -6,25 +6,32 @@ class StringCalculator {
   int add(String numbers) {
     if (numbers.isEmpty) return 0;
 
-    // Default delimiter
     RegExp delimiter = RegExp(r'[,\n]');
 
     // Check for custom delimiter
     if (numbers.startsWith('//')) {
       final parts = numbers.split('\n');
-      final customDelimiter = parts.first.substring(2);
+      final header = parts.first;
       numbers = parts.sublist(1).join('\n');
 
-      delimiter = RegExp(RegExp.escape(customDelimiter));
+      // Multi-character delimiter support
+      final match = RegExp(r'\[(.*)\]').firstMatch(header);
+
+      if (match != null) {
+        final customDelimiter = match.group(1)!;
+        delimiter = RegExp(RegExp.escape(customDelimiter));
+      } else {
+        final customDelimiter = header.substring(2);
+        delimiter = RegExp(RegExp.escape(customDelimiter));
+      }
     }
 
     final nums = numbers
         .split(delimiter)
         .map((n) => int.parse(n))
-        .where((n) => n <= 1000)   // 🚫 ignore > 1000
+        .where((n) => n <= 1000)
         .toList();
 
-    // 🚫 Throw exception if any number is negative
     final negativeNumbers = nums.where((n) => n < 0).toList();
     if (negativeNumbers.isNotEmpty) {
       throw Exception('Negatives not allowed: $negativeNumbers');
