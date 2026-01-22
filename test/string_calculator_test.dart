@@ -37,4 +37,8 @@ void main() {
     expect(calc.add('2,1001'), 2);
   });
 
+  test('multi-character delimiter', () {
+    expect(calc.add('//[***]\n1***2***3'), 6);
+  });
+
 }
