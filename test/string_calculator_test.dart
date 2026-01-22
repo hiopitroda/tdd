@@ -25,4 +25,8 @@ void main() {
     expect(calc.add('1\n2,3'), 6);
   });
 
+  test('custom delimiter syntax', () {
+    expect(calc.add('//;\n1;2'), 3);
+  });
+
 }
