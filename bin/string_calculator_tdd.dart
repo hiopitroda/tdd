@@ -18,9 +18,14 @@ class StringCalculator {
       delimiter = RegExp(RegExp.escape(customDelimiter));
     }
 
-    return numbers
-        .split(delimiter)
-        .map((n) => int.parse(n))
-        .reduce((a, b) => a + b);
+    final nums = numbers.split(delimiter).map((n) => int.parse(n)).toList();
+
+    // 🚫 Throw exception if any number is negative
+    final negativeNumbers = nums.where((n) => n < 0).toList();
+    if (negativeNumbers.isNotEmpty) {
+      throw Exception('Negatives not allowed: $negativeNumbers');
+    }
+
+    return nums.reduce((a, b) => a + b);
   }
 }
