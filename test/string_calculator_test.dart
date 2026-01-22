@@ -3,8 +3,14 @@ import 'package:test/test.dart';
 import '../bin/string_calculator_tdd.dart';
 
 void main() {
+  final calc = StringCalculator();
+
   test('empty string returns 0', () {
-    final calc = StringCalculator();
     expect(calc.add(''), 0);
   });
+
+  test('single number returns itself', () {
+    expect(calc.add('5'), 5);
+  });
+
 }
