@@ -18,7 +18,11 @@ class StringCalculator {
       delimiter = RegExp(RegExp.escape(customDelimiter));
     }
 
-    final nums = numbers.split(delimiter).map((n) => int.parse(n)).toList();
+    final nums = numbers
+        .split(delimiter)
+        .map((n) => int.parse(n))
+        .where((n) => n <= 1000)   // 🚫 ignore > 1000
+        .toList();
 
     // 🚫 Throw exception if any number is negative
     final negativeNumbers = nums.where((n) => n < 0).toList();
@@ -26,6 +30,6 @@ class StringCalculator {
       throw Exception('Negatives not allowed: $negativeNumbers');
     }
 
-    return nums.reduce((a, b) => a + b);
+    return nums.isEmpty ? 0 : nums.reduce((a, b) => a + b);
   }
 }
