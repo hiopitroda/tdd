@@ -8,18 +8,20 @@ class StringCalculator {
 
     RegExp delimiter = RegExp(r'[,\n]');
 
-    // Check for custom delimiter
     if (numbers.startsWith('//')) {
       final parts = numbers.split('\n');
       final header = parts.first;
       numbers = parts.sublist(1).join('\n');
 
-      // Multi-character delimiter support
-      final match = RegExp(r'\[(.*)\]').firstMatch(header);
+      // Get all delimiters inside [ ]
+      final matches = RegExp(r'\[(.*?)\]').allMatches(header);
 
-      if (match != null) {
-        final customDelimiter = match.group(1)!;
-        delimiter = RegExp(RegExp.escape(customDelimiter));
+      if (matches.isNotEmpty) {
+        final delimiters = matches
+            .map((m) => RegExp.escape(m.group(1)!))
+            .join('|');
+
+        delimiter = RegExp(delimiters);
       } else {
         final customDelimiter = header.substring(2);
         delimiter = RegExp(RegExp.escape(customDelimiter));
