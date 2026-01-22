@@ -41,4 +41,8 @@ void main() {
     expect(calc.add('//[***]\n1***2***3'), 6);
   });
 
+  test('multiple delimiters', () {
+    expect(calc.add('//[*][%]\n1*2%3'), 6);
+  });
+
 }
