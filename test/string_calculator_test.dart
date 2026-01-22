@@ -33,4 +33,8 @@ void main() {
     expect(() => calc.add('1,-2,3'), throwsException);
   });
 
+  test('numbers greater than 1000 are ignored', () {
+    expect(calc.add('2,1001'), 2);
+  });
+
 }
