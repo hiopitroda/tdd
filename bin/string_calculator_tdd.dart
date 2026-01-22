@@ -1,5 +1,12 @@
 void main(List<String> arguments) {
   print('Hello world!');
+
+  final calc = StringCalculator();
+
+  print(calc.add(""));              // 0
+  print(calc.add("1,2,3"));         // 6
+  print(calc.add("//;\n1;2"));      // 3
+  print(calc.add("2,1005"));        // 2 (1005 is ignored)
 }
 
 class StringCalculator {
