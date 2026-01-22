@@ -29,4 +29,8 @@ void main() {
     expect(calc.add('//;\n1;2'), 3);
   });
 
+  test('throws exception for negative numbers', () {
+    expect(() => calc.add('1,-2,3'), throwsException);
+  });
+
 }
