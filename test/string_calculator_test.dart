@@ -1,6 +1,5 @@
+import 'package:string_calculator_tdd/string_calculator.dart';
 import 'package:test/test.dart';
-
-import '../bin/string_calculator_tdd.dart';
 
 void main() {
   final calc = StringCalculator();
