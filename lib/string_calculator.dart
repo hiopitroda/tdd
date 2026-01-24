@@ -3,58 +3,74 @@ void main(List<String> arguments) {
 
   final calc = StringCalculator();
 
-  print(calc.add(""));              // 0
-  print(calc.add("1,2,3"));         // 6
-  print(calc.add("//;\n1;2"));      // 3
-  print(calc.add("2,1005"));        // 2 (1005 is ignored)
+  print(calc.add("")); // 0
+  print(calc.add("1,2,3")); // 6
+  print(calc.add("//;\n1;2")); // 3
+  print(calc.add("2,1005")); // 2 (1005 is ignored)
 }
 
 class StringCalculator {
-  int add(String numbers) {
-    if (numbers.isEmpty) return 0;
+  int add(String input) {
+    if (input.isEmpty) return 0;
 
-    final delimiter = _parseDelimiter(numbers);
-    numbers = _removeDelimiterHeader(numbers);
+    final delimiter = _extractDelimiter(input);
+    final numbersPart = _removeDelimiterHeader(input);
 
-    final nums = numbers
+    final tokens = numbersPart
         .split(delimiter)
-        .map((n) => int.parse(n))
-        .where((n) => n <= 1000)
+        .where((token) => token.isNotEmpty)
         .toList();
 
-    final negativeNumbers = nums.where((n) => n < 0).toList();
-    if (negativeNumbers.isNotEmpty) {
-      throw Exception(
-        'negative numbers not allowed ${negativeNumbers.join(',')}',
-      );
-    }
+    final numbers = tokens.map(_parseInt).where((n) => n <= 1000).toList();
 
-    return nums.isEmpty ? 0 : nums.reduce((a, b) => a + b);
+    _throwIfNegative(numbers);
+
+    return numbers.isEmpty ? 0 : numbers.reduce((sum, value) => sum + value);
   }
 
-  RegExp _parseDelimiter(String numbers) {
-    if (!numbers.startsWith('//')) {
+  // ─────────────────────────────────────────────────────────────
+  // Parsing & Validation
+  // ─────────────────────────────────────────────────────────────
+
+  int _parseInt(String token) {
+    final value = int.tryParse(token);
+    if (value == null) {
+      throw Exception('Invalid number: $token');
+    }
+    return value;
+  }
+
+  void _throwIfNegative(List<int> numbers) {
+    final negatives = numbers.where((n) => n < 0).toList();
+    if (negatives.isNotEmpty) {
+      throw Exception(
+        'negative numbers not allowed ${negatives.join(',')}',
+      );
+    }
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // Delimiter handling
+  // ─────────────────────────────────────────────────────────────
+
+  RegExp _extractDelimiter(String input) {
+    if (!input.startsWith('//')) {
       return RegExp(r'[,\n]');
     }
 
-    final header = numbers.split('\n').first;
+    final header = input.split('\n').first;
 
     final matches = RegExp(r'\[(.*?)\]').allMatches(header);
     if (matches.isNotEmpty) {
-      final delimiters = matches
-          .map((m) => RegExp.escape(m.group(1)!))
-          .join('|');
-      return RegExp(delimiters);
+      final pattern = matches.map((m) => RegExp.escape(m.group(1)!)).join('|');
+      return RegExp(pattern);
     }
 
-    final customDelimiter = header.substring(2);
-    return RegExp(RegExp.escape(customDelimiter));
+    return RegExp(RegExp.escape(header.substring(2)));
   }
 
-  String _removeDelimiterHeader(String numbers) {
-    if (!numbers.startsWith('//')) return numbers;
-
-    final parts = numbers.split('\n');
-    return parts.sublist(1).join('\n');
+  String _removeDelimiterHeader(String input) {
+    if (!input.startsWith('//')) return input;
+    return input.split('\n').skip(1).join('\n');
   }
 }
