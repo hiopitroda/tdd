@@ -64,12 +64,10 @@ fvm dart test
 ## 🧪 Usage Example
 
 ```dart
-import 'package:incubyte/string_calculator.dart';
+import 'package:string_calculator_tdd/string_calculator.dart';
 
 void main() {
   final calculator = StringCalculator();
-
- final calc = StringCalculator();
 
   print(calc.add(""));              // 0
   print(calc.add("1,2,3"));         // 6
