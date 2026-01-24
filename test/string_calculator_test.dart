@@ -36,6 +36,19 @@ void main() {
     expect(() => calc.add('1,-2,3'), throwsException);
   });
 
+  test('throws exception with all negatives listed', () {
+    expect(
+          () => calc.add('1,-2,-3'),
+      throwsA(predicate((e) =>
+      e is Exception &&
+          e.toString().contains('negative numbers not allowed') &&
+          e.toString().contains('-2') &&
+          e.toString().contains('-3')
+      )),
+    );
+  });
+
+
   test('numbers greater than 1000 are ignored', () {
     expect(calc.add('2,1001'), 2);
   });
