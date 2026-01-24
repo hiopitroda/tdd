@@ -74,3 +74,16 @@ void main() {
   print(calc.add("//;\n1;2"));      // 3
   print(calc.add("2,1005"));        // 2 (1005 is ignored)
 }
+```
+
+---
+screenshots/
+├── tests_passing.png
+├── commit_history.png
+└── test_coverage.png (optional)
+
+---
+
+🖥 ![tests passing](screenshots/tests_passing.png)
+🧪 ![commit history](screenshots/commit_history.png)
+🧪 ![test coverage](screenshots/test_coverage.png)
