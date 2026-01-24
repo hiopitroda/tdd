@@ -12,6 +12,11 @@ void main() {
     expect(calc.add(''), 0);
   });
 
+  test('ignores empty values between delimiters', () {
+    expect(calc.add('1,,3'), equals(4));
+    expect(calc.add(',1,2,'), equals(3));
+  });
+
   test('single number returns itself', () {
     expect(calc.add('5'), 5);
   });
