@@ -24,7 +24,9 @@ class StringCalculator {
 
     final negativeNumbers = nums.where((n) => n < 0).toList();
     if (negativeNumbers.isNotEmpty) {
-      throw Exception('Negatives not allowed: $negativeNumbers');
+      throw Exception(
+        'negative numbers not allowed ${negativeNumbers.join(',')}',
+      );
     }
 
     return nums.isEmpty ? 0 : nums.reduce((a, b) => a + b);
