@@ -48,6 +48,14 @@ void main() {
     );
   });
 
+  test('exception message format is correct', () {
+    expect(
+          () => calc.add('-1,2,-3'),
+      throwsA(predicate((e) =>
+          e.toString().contains('negative numbers not allowed -1,-3')
+      )),
+    );
+  });
 
   test('numbers greater than 1000 are ignored', () {
     expect(calc.add('2,1001'), 2);
